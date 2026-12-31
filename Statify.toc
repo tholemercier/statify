@@ -1,0 +1,24 @@
+## Interface: 120107, 120200
+## Title: Statify
+## Notes: Finds the gear combination that best matches your haste, crit, versatility and mastery targets.
+## Version: 1.4.0
+## IconTexture: Interface\Icons\Trade_BlackSmithing
+## Category: Character
+## SavedVariables: StatifyDB
+## AddonCompartmentFunc: Statify_OnAddonCompartmentClick
+
+Data.lua
+Season3.lua
+Drops.lua
+Solver.lua
+Plan.lua
+Share.lua
+Game.lua
+Characters.lua
+Widgets.lua
+Window.lua
+Picker.lua
+Setups.lua
+Loot.lua
+LootWindow.lua
+Main.lua
