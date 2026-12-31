@@ -165,10 +165,11 @@ local function ItemRows()
 		else
 			local entry = Plan.LootEntry(hit.id, settings, spec)
 			row.kind, row.stats, row.ilvl = "loot", entry.stats, entry.ilvl
-			row.source = Plan.SourceText(hit.id)
+			row.source, row.short = Plan.SourceText(hit.id), Plan.SourceShort(entry)
 		end
-		if not hit.usable then row.source = "|cffff7766Not for this spec|r - " .. row.source end
-		if settings.excluded[hit.id] then row.source = "|cffff7766Refused|r - " .. row.source end
+		local mark = hit.usable and "" or "|cffff7766Not for this spec|r - "
+		if settings.excluded[hit.id] then mark = "|cffff7766Refused|r - " .. mark end
+		row.source, row.short = mark .. row.source, row.short and mark .. row.short
 		row.sort = Plan.Simplify(row.name)
 		found[#found + 1] = row
 	end
@@ -240,6 +241,8 @@ local function ShowRow(row, item)
 		row.name:SetText(item.name)
 	end
 	row.source:SetText(item.source)
+	-- Too long for the column: only the dungeon, or the boss of a raid. The tooltip has all of it.
+	if item.short and row.source:IsTruncated() then row.source:SetText(item.short) end
 	ns.Window.ShowStats(row, item.stats)
 end
 

@@ -74,7 +74,7 @@ local function PlaceLine(there)
 	elseif there.missing > 0 then
 		note = W.Color(BAD, (" - %d of %d missing"):format(there.missing, there.count))
 	elseif there.useful > 0 then
-		note = W.Color(WARN, " - better version possible")
+		note = W.Color(WARN, " - upgrades left")
 	else
 		note = W.Color(GOOD, " - done")
 	end

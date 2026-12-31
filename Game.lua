@@ -160,7 +160,8 @@ function Game.LiveStats(id, level, spec)
 end
 
 -------------------------------------------------------------------------------
--- Names and icons: items are named in the language of the game, everything else is English
+-- Names and icons: items, dungeons, raids and bosses are named in the language of the game,
+-- everything else is English
 -------------------------------------------------------------------------------
 
 local isFrench = GetLocale() == "frFR"
@@ -187,6 +188,28 @@ function Game.Name(id, def)
 	end
 	def = def or Plan.Def(id)
 	return def and (isFrench and def.fr or def.en) or ("Item " .. id)
+end
+
+-- Dungeons, raids and bosses, by their numbers in the Adventure Guide. The game has these names at once.
+-- def has the names we know, for places of a coming season that the game does not have yet.
+local places, bosses = {}, {}
+
+local function JournalName(names, ask, id, def)
+	local name = names[id]
+	if not name then
+		name = ask(id)
+		if not name or name == "" then name = isFrench and def.fr or def.en end
+		names[id] = name
+	end
+	return name
+end
+
+function Game.PlaceName(id, def)
+	return JournalName(places, EJ_GetInstanceInfo, id, def)
+end
+
+function Game.BossName(id, def)
+	return JournalName(bosses, EJ_GetEncounterInfo, id, def)
 end
 
 function Game.Icon(id, def)

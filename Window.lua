@@ -293,7 +293,8 @@ local function BuildLeft()
 	controls.late:SetPoint("TOPLEFT", LEFT + FIELD - 8, y - 79)
 	W.Tooltip(controls.late, "Last raid bosses", function()
 		local late = D.lateBoss
-		return late and ("On Mythic, loot of %s goes up to item level %d instead of %d. Untick this to count it as %d."):format(late.bosses, late.ilvl, late.normal, late.normal)
+		return late and ("On Mythic, loot of %s goes up to item level %d instead of %d. Untick this to count it as %d."):format(
+			Plan.LateBosses() .. (late.more or ""), late.ilvl, late.normal, late.normal)
 	end)
 	controls.venom = W.Check(body, "", function(on) ns.settings.venomstones = on ns.Changed() end)
 	controls.venom:SetPoint("TOPLEFT", LEFT + FIELD - 8, y - 103)
@@ -531,7 +532,7 @@ local function ShowStats(row, stats)
 	end
 end
 
-local COLUMN = { 508, 544, 580, 616 }   -- right edges of the stat columns
+local COLUMN = { 514, 550, 586, 622 }   -- right edges of the stat columns
 
 function Window.MakeStatColumns(row, columns)
 	row.stat = {}
@@ -667,7 +668,7 @@ local function MakeSlotRow(index, slot)
 	row.name:SetWidth(236)
 	row.source = W.Text(row, "GameFontDisableSmall")
 	row.source:SetPoint("LEFT", 326, 0)
-	row.source:SetWidth(146)
+	row.source:SetWidth(152)
 	Window.MakeStatColumns(row, COLUMN)
 
 	row.lock = CreateFrame("Button", nil, row)

@@ -1,7 +1,7 @@
 ## Interface: 120107, 120200
 ## Title: Statify
 ## Notes: Finds the gear combination that best matches your haste, crit, versatility and mastery targets.
-## Version: 1.4.0
+## Version: 1.4.1
 ## IconTexture: Interface\Icons\Trade_BlackSmithing
 ## Category: Character
 ## SavedVariables: StatifyDB

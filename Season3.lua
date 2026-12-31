@@ -94,7 +94,7 @@ D.tracks = {
 }
 -- Ascendant Mantlestones are not available at the start of the season (they would be Hero 373 and Myth 386)
 D.ascended = {}
-D.lateBoss = { ilvl = 389, bonus = 13955, normal = 380, bosses = "Echo of Archaedas and Xal'atath, and the very rare items of two other bosses," }
+D.lateBoss = { ilvl = 389, bonus = 13955, normal = 380, more = ", and the very rare items of two other bosses," }
 -- Fabled items cost 300 Fabled Embers (Mythic raid, Mythic+ 16 and higher) and only exist at this level
 D.fabled = { ilvl = 389, bonus = 13955, price = 300, ember = { id = 285252, en = "Fabled Ember" } }
 

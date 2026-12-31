@@ -47,12 +47,12 @@ end
 
 function Loot.PlaceName(place)
 	if place.all then return place.kind == "raid" and "All raid bosses" or "All dungeons" end
-	local season = Plan.Season(place.season)
-	return (season.encounters[place.boss] or season.instances[place.inst]).en
+	if place.boss then return Game.BossName(place.boss, Plan.Season(place.season).encounters[place.boss]) end
+	return Loot.InstanceName(place)
 end
 
 function Loot.InstanceName(place)
-	return Plan.Season(place.season).instances[place.inst].en
+	return Game.PlaceName(place.inst, Plan.Season(place.season).instances[place.inst])
 end
 
 local places, together = {}, {}

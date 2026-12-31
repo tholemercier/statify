@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1
+
+- Dungeons, raids and bosses are now named in the language of your game, like the items.
+
 ## 1.4.0
 
 - New name: StatForge is now Statify, and `/sf` is now `/statify`. Settings from StatForge do not carry over.

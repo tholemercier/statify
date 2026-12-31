@@ -406,9 +406,19 @@ function Plan.LevelFor(def, settings, override)
 	return { ilvl = step.ilvl, bonus = step.bonus }
 end
 
--- Name of an item that is not gear, in the language of the game.
+-- Names in the language of the game: of an item that is not gear, of a dungeon or raid, of a boss.
 local function ItemName(def)
 	return ns.Game and ns.Game.Name(def.id, def) or def.en
+end
+
+local function PlaceName(id)
+	local def = D.instances[id]
+	return ns.Game and ns.Game.PlaceName(id, def) or def.en
+end
+
+local function BossName(id)
+	local def = D.encounters[id]
+	return ns.Game and ns.Game.BossName(id, def) or def.en
 end
 
 function Plan.LevelName(level)
@@ -966,6 +976,20 @@ function Plan.Read(result, info, settings)
 	return out
 end
 
+-- The last raid bosses, whose Mythic loot is the best: "A and B"
+function Plan.LateBosses()
+	local out = {}
+	for id, boss in pairs(D.encounters) do
+		if boss.late then out[#out + 1] = { place = boss.inst, order = boss.order, name = BossName(id) } end
+	end
+	table.sort(out, function(a, b)
+		if a.place ~= b.place then return a.place < b.place end
+		return a.order < b.order
+	end)
+	for i, boss in ipairs(out) do out[i] = boss.name end
+	return table.concat(out, " and ")
+end
+
 -- Where an item comes from: "Dungeon - Boss, ..."
 function Plan.SourceText(id)
 	local def = Plan.Def(id)
@@ -978,7 +1002,7 @@ function Plan.SourceText(id)
 		local enc = D.encounters[e]
 		if not seen[enc.inst] then
 			seen[enc.inst] = true
-			parts[#parts + 1] = D.instances[enc.inst].en .. " - " .. enc.en
+			parts[#parts + 1] = PlaceName(enc.inst) .. " - " .. BossName(e)
 		end
 	end
 	return table.concat(parts, ", ")
@@ -992,9 +1016,9 @@ function Plan.SourceShort(entry)
 	if def.crafted then return "Crafted" end
 	if def.special == "tier" then return "Class set token" end
 	if def.special == "fabled" then return "Fabled" end
-	local enc = D.encounters[def.src[1]]
-	local inst = D.instances[enc.inst]
-	local text = inst.kind == "mplus" and inst.en or enc.en
+	local boss = def.src[1]
+	local inst = D.encounters[boss].inst
+	local text = D.instances[inst].kind == "mplus" and PlaceName(inst) or BossName(boss)
 	return #def.src > 1 and text .. " +" or text
 end
 
@@ -1074,7 +1098,7 @@ local function SearchText(id, def)
 		for _, e in ipairs(def.src or {}) do
 			local enc = D.encounters[e]
 			local inst = D.instances[enc.inst]
-			words[#words + 1] = enc.en .. " " .. enc.fr .. " " .. inst.en .. " " .. inst.fr
+			words[#words + 1] = table.concat({ enc.en, enc.fr, BossName(e), inst.en, inst.fr, PlaceName(enc.inst) }, " ")
 		end
 		if def.crafted then words[#words + 1] = "crafted craft artisanat" end
 		if def.special == "fabled" then words[#words + 1] = "fabled" end

@@ -33,7 +33,7 @@ It compares the gear of the season and shows up to 8 combinations, the best one 
 - Statify only compares stats. It does not simulate damage or healing, and trinket effects are not counted.
 - Season 2 data comes from game version 12.1.7. Season 3 data comes from the public test realm, so it can still change.
 - All classes and specializations are included. So far it has only been tested in the game with a Holy Paladin on a French client.
-- The windows are in English, with the English names of dungeons and bosses. Item names appear in your game language once the game knows the item.
+- The windows are in English. Items, dungeons, raids and bosses are named in your game language. What is new in Season 3 stays in English until the game has it.
 
 ## Commands
 

@@ -100,7 +100,7 @@ D.tracks = {
 }
 -- Extra levels above rank 6
 D.ascended = { Hero = { ilvl = 328, bonus = 12848 }, Myth = { ilvl = 341, bonus = 12856 } }
-D.lateBoss = { ilvl = 344, bonus = 13848, normal = 334, bosses = "The Coiled Altar and Ula'tek" }
+D.lateBoss = { ilvl = 344, bonus = 13848, normal = 334 }
 
 -- Crafted gear: base item level by crest, then what each rank adds
 D.craft = { base = { Champion = 292, Hero = 305, Myth = 318 }, ranks = { 0, 3, 6, 9, 13 }, rankBonus = { 12493, 12494, 12495, 12496, 12497 },
